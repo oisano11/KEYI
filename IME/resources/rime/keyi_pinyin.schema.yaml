@@ -1,14 +1,14 @@
 # Rime schema for the KEYI macOS input method.
 # encoding: utf-8
 #
-# Simplified full Pinyin. The active dictionary chain uses the vendored
-# 雾凇拼音 (rime-ice) corpus plus KEYI's small ranking overrides. The upstream
-# notices and source licences are shipped alongside the data under RimeData.
+# Simplified full Pinyin. The dictionary chain has only KEYI's small ranking
+# overrides (keyi_core): the vendored rime-ice corpus was removed from the public
+# repository on 2026-12-07. Source notices and licences ship under RimeData.
 
 schema:
   schema_id: keyi_pinyin
   name: KEYI 拼音
-  version: "2.4"
+  version: "2.4.1"
   # 英文词表随本方案一起部署（中英混输）。
   dependencies:
     - keyi_english
@@ -67,10 +67,11 @@ speller:
     - derive/ao$/oa/
     - derive/([iu])a(o|ng?)$/a$1$2/
 
+# 三条都按上面 processors 处的说明自己写（2026-12-07 重写 email、url 两条，认出的输入和以前一样）。
 recognizer:
   patterns:
-    email: "^[a-z][-_.0-9a-z]*@.*$"
-    url: "^(www[.]|https?:|ftp[.:]|mailto:|file:).*$"
+    email: '^[a-z][a-z0-9._-]*@.*$'
+    url: '^(?:www\.|ftp\.|(?:https?|ftp|mailto|file):).*$'
     domain: "^[a-z0-9][-a-z0-9]*([.][a-z0-9][-a-z0-9]*)+([./:?#].*)?$"
 
 translator:
@@ -92,14 +93,16 @@ translator:
     # 拼音之间不显示自动分隔的空格：打 model 时显示 model，不是 mo de l。
     - xform/ //
 
+# 中英混输的英文候选（上面 table_translator@keyi_english 读这一节）：只出打全了的英文单词，
+# 不补全、不拼句子、不记学习；起始分 1.1 用来和拼音候选比先后；英文候选后面不带注释。
 keyi_english:
   dictionary: keyi_english
+  initial_quality: 1.1
+  enable_completion: false
   enable_sentence: false
   enable_user_dict: false
-  enable_completion: false
-  initial_quality: 1.1
   comment_format:
-    - xform/.*//
+    - xform/^.+$//
 
 punctuator:
   half_shape:

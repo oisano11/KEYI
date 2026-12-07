@@ -115,31 +115,13 @@ darts-clone 同样不以子模块固定，而是随 OpenCC 的
   `LICENSE.pinyin-simp` 一并删除。来源记录（Rime 官方 `rime-pinyin-simp`，经 Ni 上游
   规范化，commit `0c6861ef7420ee780270ca6d993d18d4101049d0`）见 git 历史。
 
-## 4. 雾凇拼音词库（rime-ice，混合上游许可）
+## 4. 雾凇拼音词库（已删除）
 
-- 上游：https://github.com/iDvel/rime-ice
-- 固定 commit：`99662ba01e3affa6a0f009174ca530b887bac3b6`
-- 本输入法只引入全拼词库链：`8105`、`base`、`ext`、`tencent`、`others`；
-  未引入 Lua、OpenCC、英文/双拼/拆字方案或语法模型。
-- 上游 index 已做路径适配：`resources/rime/rime_ice/rime_ice.dict.yaml`
-  将 `cn_dicts/*` 改为 `rime_ice/cn_dicts/*`，以适配 KEYI 随包资源根目录；
-  各词条文件保持上游快照。
-- 随包文件及 SHA-256：
-  - `rime_ice/rime_ice.dict.yaml`：
-    `f777f39e9a234c22f547f014731160c0a9297aaaa93958e907b55362f8553437`
-  - `rime_ice/cn_dicts/8105.dict.yaml`：
-    `1f9a42b91dea6982baee2551981780271aeffd78876662b9c9f324e56b37b120`
-  - `rime_ice/cn_dicts/base.dict.yaml`：
-    `551cad93c2e74c7325599e0d23afbf71c2d2e57df9af3f8f6fa16d87e60290a3`
-  - `rime_ice/cn_dicts/ext.dict.yaml`：
-    `d2d52bf75f7bcdd8a4afb036ab879415a7e620e529a4ecebc71780fe7ccdf648`
-  - `rime_ice/cn_dicts/tencent.dict.yaml`：
-    `3e5609a29ee8385c9de244893ead97ce48ad6dc61298c2180201b247025d4a48`
-  - `rime_ice/cn_dicts/others.dict.yaml`：
-    `c7475d773e619f61b88d47fa8ec789aba02aa0d1c98edaed309e53487b048b32`
-- `resources/rime/CREDITS.rime-ice.md` 保留上游汇总来源。词库不是单一许可：
-  上游 credits 涉及 Public Domain、Unicode License、MIT、LGPL-3.0 与 CC BY 3.0；
-  `resources/rime/LICENSE.rime-ice-GPL-3.0` 随包提供雾凇拼音配置许可原文。
+- 2026-12-07 起不再随包：雾凇拼音（rime-ice，commit `99662ba01e3affa6a0f009174ca530b887bac3b6`）的
+  全拼词库链（`8105`、`base`、`ext`、`tencent`、`others`）、`rime_ice.dict.yaml`、`KEYI-VERSION.json`、
+  `CREDITS.rime-ice.md` 与 `LICENSE.rime-ice-GPL-3.0` 从公开仓库删掉，`keyi_pinyin` 的 import 链只剩
+  `keyi_core`。原来的文件清单与 SHA-256 见 git 历史。KEYI 可译里查雾凇上游、下载新词表的「词库更新」功能
+  一并删除。
 
 ## 4b. 中英混输英文词表（2026-11-04 引入）
 
@@ -155,17 +137,14 @@ darts-clone 同样不以子模块固定，而是随 OpenCC 的
   只有 80 级以上的词表另附 UKACD 条款，本项目未用。版权全文随包为
   `resources/rime/english/LICENSE.scowl`（发布档 `Copyright` 原文，SHA-256
   `283326a422e29c510e2ba6805518c418ce3c35ed1fadc3eec83d2da4f6c5a055`）。
-- 雾凇拼音 `en_dicts/en_ext.dict.yaml`（缩写与技术词），commit 同第 4 节
-  `99662ba01e3affa6a0f009174ca530b887bac3b6`，原样随包为 `resources/rime/english/en_ext.dict.yaml`，
-  SHA-256 `c8648c1dc1ad691c77ef29525244d42482b2e8bcabe08355baec241f563306a2`，GPL-3.0（同第 4 节）。
-- 未引入雾凇英文主词库 `en_dicts/en.dict.yaml`：其主要来源 google-10000-english 的许可只允许
-  教育、个人与研究用途，作者不建议未经 LDC 授权商用。也未引入 `cn_en` 中英夹杂词表与 Lua。
+- 原来随包的雾凇拼音 `en_dicts/en_ext.dict.yaml`（缩写与技术词，GPL-3.0）2026-12-07 删除（同第 4 节）。
 - wordfreq 英文词频（作者 Robyn Speer，2026-11-11 引入，只用来给英文联想排序）：
   https://github.com/rspeer/wordfreq commit `912caf64b657478d1dff1138efdc078947d54bb1` 的
   `wordfreq/data/large_en.msgpack.gz`，SHA-256 `dffae8066b78dce0a6667cf5f58e567054f902674667090a7ac8a8a44628b05c`。
-  经 `Scripts/generate-english-hints.py` 生成 `resources/rime/english/hint.dict.yaml`（只从 SCOWL 与 en_ext 的
-  纯字母词里挑每百万词至少出现一次的词，每个两个字母以上的前缀按词频留 2 或 4 个，不加新词），
-  SHA-256 `63fb99985ae6d31249d9bbd7fe7a68a88ad5c92cbd09011d22d5d28faebd794d`。许可：数据 CC BY-SA 4.0，
+  经 `Scripts/generate-english-hints.py` 生成 `resources/rime/english/hint.dict.yaml`（只从 SCOWL 的
+  纯字母词里挑每百万词至少出现一次的词，每个两个字母以上的前缀按词频留 2 或 4 个，不加新词；
+  2026-12-07 没有重新生成，而是删掉了只来自 en_ext 的 469 条，451 个前缀因此少一个词，重跑脚本会补上），
+  SHA-256 `f9b83eb4c634f5eca7dfef032c9f9c435ed3a984fe3dffaa6492d2c733ebe0cd`。许可：数据 CC BY-SA 4.0，
   可商用，须署名；含 SUBTLEX（Marc Brysbaert 等，须注明作者并说明是免费数据）、OpenSubtitles、Google Books
   Ngrams、Wikipedia、ParaCrawl、Leeds Internet Corpus。生成的 `hint.dict.yaml` 同样按 CC BY-SA 4.0 发布，
   上游署名声明 `NOTICE.md` 原样随包为 `resources/rime/english/LICENSE.wordfreq.md`（SHA-256
@@ -175,16 +154,18 @@ darts-clone 同样不以子模块固定，而是随 OpenCC 的
 ## 5. KEYI 自有内容（Apache-2.0）
 
 `keyi_core.dict.yaml`、`keyi_pinyin.dict.yaml`、`keyi_pinyin.schema.yaml`、
-`default.yaml` 由本项目编写。其中 schema 的拼音代数规则、`punctuator`
-标点表与 `speller` 容错派生规则改编自 Ni 上游同名 schema 与 Rime 官方示例，
-因此按"改编自 MIT 上游 + 本项目修改"处理，不宣称完全原创。KEYI 自身许可为
-Apache-2.0（见仓库根 `LICENSE.md`）。
+`default.yaml` 由本项目编写。其中 schema 的骨架、拼写规则与 `punctuator` 标点表改编自
+Ni `aiime_pinyin.schema.yaml`（MIT，commit `7a487b69`），拼写派生和容错几条 Ni 取自
+rime-pinyin-simp（Apache-2.0），因此按"改编自上游 + 本项目修改"处理，不宣称完全原创。
+2026-12-07 逐行对过雾凇拼音（commit `99662ba0`）和 rime-prelude 的方案文件：英文候选设置
+（`keyi_english` 一节）、英文拼写规则、网址邮箱识别这几处和它们写法相同的行已按 KEYI 自己的说明重写，
+能打出的拼写和认出的输入不变；剩下相同的只是 librime 的选项名，或本来就来自 Ni / rime-pinyin-simp 的行，
+这些文件不再适用 GPL / LGPL。KEYI 自身许可为 Apache-2.0（见仓库根 `LICENSE.md`）。
 
 ## 6. 明确未引入
 
 - CC BY 4.0 的 `ni_modern.dict.yaml`
-- Ni 上游 LGPL-3.0 的独立 `essay-zh-hans.txt` 文件（雾凇词库自身的来源声明
-  另见第 4 节，不与该文件混同）
+- Ni 上游 LGPL-3.0 的独立 `essay-zh-hans.txt` 文件
 - CC BY-SA 4.0 的 CC-CEDICT 衍生释义
 - Sparkle 及任何自动更新组件
 - 翻译用的本地模型运行时与权重，以及在本进程内直接发起的网络或翻译调用（语音输入的

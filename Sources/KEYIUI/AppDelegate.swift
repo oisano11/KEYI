@@ -32,8 +32,6 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         observeSystemResume()
         observeSettingsPreview()
         AppModel.shared.refreshAccessibilityStatus()
-        // 雾凇词表：每周查一次上游，有新版只提示，用户确认才装。
-        DictionaryUpdateModel.shared.startScheduledChecks()
         // KEYI 拼音的输入法菜单「翻译设置…」在 KEYI 可译没运行时带这个参数启动它。
         // 后面可跟页名（statistics、advanced），直接落到那一页（核对设置界面时用）。
         if let index = CommandLine.arguments.firstIndex(of: "--open-settings") {

@@ -91,8 +91,6 @@ final class AppModel: ObservableObject {
     @Published private(set) var appearanceTheme: KEYITheme = KEYIAppearanceSettings.theme
     /// 磨砂程度 0–100（通透到厚实），光标旁面板和设置窗口共用。
     @Published private(set) var glassFrost: Double = KEYIAppearanceSettings.glassFrost
-    /// 设置窗口里的「词库更新」对话框；菜单栏的新词库提示点开就弹。
-    @Published var showsDictionaryUpdateSheet = false
     @Published private(set) var terminalRecoveryCommands: [String] = []
     private let accessibility: any FocusedTextAccess
     private let presentSettings: @MainActor () -> Void
@@ -564,12 +562,6 @@ final class AppModel: ObservableObject {
     func setGlassFrost(_ value: Double, commit: Bool) {
         glassFrost = value.rounded()
         if commit { KEYIAppearanceSettings.store(glassFrost: glassFrost) }
-    }
-
-    /// 菜单栏的新词库提示：打开设置，弹出词库更新对话框。
-    func openDictionaryUpdate() {
-        openSettings(.general)
-        showsDictionaryUpdateSheet = true
     }
 
     func openSettings(_ section: SettingsSection = .translation) {

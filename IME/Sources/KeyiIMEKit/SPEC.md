@@ -123,7 +123,7 @@ Esc 照旧可用）：`KeyiRimeKeyMapper.automaticKey` 把空格（含 ⇧+空�
 ## 中英混输与英文联想（2026-11-04、2026-11-11）
 
 英文词表 `keyi_english`（`table_translator@keyi_english`）和拼音候选合在一页。英文候选有两种：正好是打的字母的
-单词（`model`、`GitHub`，SCOWL 常用词与雾凇 `en_ext`），和以打的字母开头的常用词联想（`english/hint`，用户
+单词（`model`，SCOWL 常用词；雾凇 `en_ext` 2026-12-07 已从公开仓库删掉），和以打的字母开头的常用词联想（`english/hint`，用户
 2026-11-11「应该打到第三个或者第二字母，软件就能联想到他打什么英文了」）。联想不用 librime 的
 `enable_completion`（它把短词排前面，`wo` 先出 won、woe）：`Scripts/generate-english-hints.py` 给每个两个字母以上的
 前缀单独写几条，按 wordfreq 词频排，只从现有英文词表里挑每百万词至少出现一次的词。Rime 把英文排在一页前面，

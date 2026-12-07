@@ -2,19 +2,17 @@ import KEYICore
 import KEYITranslationClient
 import SwiftUI
 
-// 设置「高级」页：目标语言、本地模型档位与下载、大模型服务与 Key、外观（主题与磨砂）、词库更新。
+// 设置「高级」页：目标语言、本地模型档位与下载、大模型服务与 Key、外观（主题与磨砂）。
 
 /// 「高级」按关系分四组，一项一行（2026-11-05 用户：「每个功能开关如果有相关关系，可以放到一组里……
 /// 要紧凑高效」）：
 /// - 翻译：目标语言、本机模型、大模型服务与 Key、个人术语表——都是「译文怎么来」。
 /// - 语音输入：识别引擎（本机 SenseVoice / 阿里云 Fun-ASR / 豆包语音识别）与所选云端的 Key，阿里云另有服务地址（2026-11-07）。
 /// - 外观：主题；一个磨砂滑块（2026-11-05 由透明度、模糊度合成）。
-/// - 通用：界面语言、桌面快捷键、辅助功能、拼音词库——设一次就不动的。
+/// - 通用：界面语言、桌面快捷键、辅助功能——设一次就不动的。
 /// 每行只留名称、一句短注和控件，长说明放进悬停提示。
 struct AdvancedPage: View {
     @ObservedObject var model: AppModel
-    @ObservedObject var dictionary: DictionaryUpdateModel = .shared
-    @ObservedObject var stats: StatisticsModel = .shared
 
     var body: some View {
         let strings = model.strings
@@ -132,41 +130,11 @@ struct AdvancedPage: View {
                         }
                     }
                 }
-                SettingsDivider()
-                SettingsRow(
-                    label: strings.dictionarySection,
-                    note: strings.dictionaryVersionShort(dictionary.current, installed: dictionary.isInstalledUpdate),
-                    detail: dictionaryShowsStatus ? dictionaryStatusText(dictionary, strings: strings) : nil,
-                    help: dictionaryStatusText(dictionary, strings: strings)
-                        + (strings.isEnglish ? " " : "") + strings.dictionaryRowDetail
-                ) {
-                    HStack(spacing: 8) {
-                        if dictionary.isBusy { ProgressView().controlSize(.small) }
-                        if dictionary.pendingOffer != nil {
-                            Button(strings.dictionaryReview) { model.showsDictionaryUpdateSheet = true }
-                                .buttonStyle(.borderedProminent)
-                        }
-                        Button(strings.dictionaryCheck) { dictionary.check(userInitiated: true) }
-                        if dictionary.isInstalledUpdate {
-                            Button(strings.dictionaryRestore) { dictionary.restoreBundled() }
-                        }
-                    }
-                    .disabled(dictionary.isBusy || !stats.inputMethodInstalled)
-                }
             }
         }
         .controlSize(.small)
         .onAppear {
             model.refreshAccessibilityStatus()
-            dictionary.refreshCurrent()
-        }
-    }
-
-    /// 平时「上次检查」只在悬停提示里；正在检查、下载、装好或出错时才在行里多写一行。
-    private var dictionaryShowsStatus: Bool {
-        switch dictionary.phase {
-        case .idle, .available: false
-        default: true
         }
     }
 }

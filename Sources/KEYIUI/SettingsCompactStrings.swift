@@ -17,17 +17,6 @@ extension InterfaceStrings {
     }
     var desktopHotKeyNote: String { isEnglish ? "translate text in the current app" : "翻译当前应用里的文字" }
 
-    /// 「雾凇拼音 10月31日版 · 随包」：一行里放得下；完整日期在悬停提示和更新对话框里。
-    func dictionaryVersionShort(_ version: KEYIDictionaryUpdate.Version?, installed: Bool) -> String {
-        guard let version else { return isEnglish ? "version unknown" : "版本未知" }
-        let source = installed ? (isEnglish ? "updated" : "已更新") : (isEnglish ? "bundled" : "随包")
-        if isEnglish {
-            return "rime-ice \(version.date.formatted(.dateTime.month(.abbreviated).day())) · \(source)"
-        }
-        let parts = Calendar(identifier: .gregorian).dateComponents([.month, .day], from: version.date)
-        return "雾凇拼音 \(parts.month ?? 0)月\(parts.day ?? 0)日版 · \(source)"
-    }
-
     var statsUserDictionaryShort: String { isEnglish ? "learned on this Mac, offline" : "本机自学习，不联网" }
     var statsLearnedShort: String { isEnglish ? "Learned" : "学到" }
     var statsPerAppShort: String { isEnglish ? "Per app" : "按 App 记住" }

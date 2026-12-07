@@ -47,18 +47,6 @@ echo "== 4/4 Input session diagnostics =="
 DIAGNOSTICS_USER_DIR="$RIME_USER_DIR/diagnostics"
 mkdir -p "$DIAGNOSTICS_USER_DIR"
 "$PROJECT_ROOT/.build/KEYIIME.staged/Contents/MacOS/KEYIIME" --diagnose-bundle
-# Dictionary updates are test-built by the installed input method before they are
-# used: the bundled tables must pass, a truncated table must not.
-STAGED_TABLES="$RIME_USER_DIR/staged-tables"
-mkdir -p "$STAGED_TABLES"
-cp "$PROJECT_ROOT"/resources/rime/rime_ice/cn_dicts/{8105,base,ext,tencent,others}.dict.yaml "$STAGED_TABLES/"
-"$PROJECT_ROOT/.build/KEYIIME.staged/Contents/MacOS/KEYIIME" --verify-dictionary "$STAGED_TABLES"
-head -c 2000 "$PROJECT_ROOT/resources/rime/rime_ice/cn_dicts/base.dict.yaml" > "$STAGED_TABLES/base.dict.yaml"
-if "$PROJECT_ROOT/.build/KEYIIME.staged/Contents/MacOS/KEYIIME" --verify-dictionary "$STAGED_TABLES" >/dev/null 2>&1; then
-    echo "FAIL: a truncated base table passed the dictionary test build"
-    exit 1
-fi
-echo "PASS: a truncated base table fails the dictionary test build"
 KEYI_IME_USER_DATA_DIR="$DIAGNOSTICS_USER_DIR" \
     KEYI_IME_DISABLE_AUTOMATIC_TRANSLATION=1 \
     "$PROJECT_ROOT/.build/KEYIIME.staged/Contents/MacOS/KEYIIME" --diagnose-session

@@ -587,12 +587,6 @@ extension InterfaceStrings {
             : "美式、黑人英语、英式口语用它。只收到这一段待译文字。"
     }
     var generalSection: String { isEnglish ? "General" : "通用" }
-    var dictionaryRowDetail: String {
-        isEnglish
-            ? "Checked once a week; you're told what changed before anything is installed. The input method itself never goes online."
-            : "每周检查一次上游，发现新版先说明再问你。输入法本身不联网。"
-    }
-    var dictionaryReview: String { isEnglish ? "Review update…" : "查看新版…" }
 
     // MARK: 统计页
 
@@ -632,18 +626,4 @@ extension InterfaceStrings {
     var menuTodayHanzi: String { isEnglish ? "Characters today" : "今天确认汉字" }
     var menuEstimatedCost: String { isEnglish ? "Estimated API cost" : "API 估算费用" }
     var quitApp: String { isEnglish ? "Quit KEYI" : "退出 KEYI 可译" }
-
-    // MARK: 词库更新对话框
-
-    var dictionarySheetTitle: String { isEnglish ? "New rime-ice dictionary" : "雾凇拼音有新词库" }
-    func dictionarySheetVersions(_ to: KEYIDictionaryUpdate.Version, _ from: KEYIDictionaryUpdate.Version?) -> String {
-        let new = isEnglish ? to.date.formatted(date: .long, time: .omitted) : chineseDate(to.date)
-        guard let from else { return isEnglish ? "Version \(new)" : "\(new)版" }
-        let old = isEnglish ? from.date.formatted(date: .long, time: .omitted) : chineseDate(from.date)
-        return isEnglish ? "Version \(new) · current \(old)" : "\(new)版 · 当前 \(old)版"
-    }
-    var dictionaryAddedLabel: String { isEnglish ? "Words added" : "新增词条" }
-    var dictionaryRemovedLabel: String { isEnglish ? "Words removed" : "删除词条" }
-    var dictionaryAddedSamples: String { isEnglish ? "New words, e.g." : "新词示例" }
-    var dictionaryRemovedSamples: String { isEnglish ? "Removed, e.g." : "删除示例" }
 }

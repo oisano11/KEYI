@@ -106,19 +106,6 @@ if let flag = CommandLine.arguments.firstIndex(of: "--export-user-dict") {
     exit(EXIT_SUCCESS)
 }
 
-// KEYI 可译装新词表前调用：在一次性目录里试编译下载的雾凇词表，通过才装。
-if let flag = CommandLine.arguments.firstIndex(of: "--verify-dictionary") {
-    guard CommandLine.arguments.indices.contains(flag + 1) else {
-        reportFailure("--verify-dictionary needs a directory")
-    }
-    let staged = URL(fileURLWithPath: CommandLine.arguments[flag + 1], isDirectory: true)
-    guard KeyiDictionaryUpdates.verifyStagedTables(in: staged) else {
-        reportFailure("staged dictionary did not build")
-    }
-    print("verified=1")
-    exit(EXIT_SUCCESS)
-}
-
 // Diagnostics used by the build scripts; these never register an input source.
 if CommandLine.arguments.contains("--diagnose-bundle") {
     let controllerClassName = Bundle.main.object(

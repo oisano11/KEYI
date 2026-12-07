@@ -4,11 +4,10 @@ macOS 原生中文拼音输入法，KEYI 自动翻译的入口：
 IMK 输入法外壳 + librime 拼音引擎 + 候选窗 + 自动翻译控制器。确认中文后，
 整段中文通过本机 socket 交给 KEYI 可译伴随服务翻译，回车时换成译文
 上屏；输入法进程本身不直接联网、不持有凭据，不含 AI 候选、模型或自动更新。
-当前 active 词库采用固定版本的雾凇拼音（rime-ice）全拼
-词库（8105、base、ext、tencent、others）；早已不在 import 链里的旧
-`pinyin_simp` 词表已于 2026-11-04 删除。中英混输的英文词来自 SCOWL 常用词（宽松许可）
-与雾凇 `en_ext`，不用雾凇的 Google 两万词主词库；打前几个字母时的英文联想按 wordfreq 词频
-（CC BY-SA 4.0）排序。
+2026-12-07 起公开仓库删掉了雾凇拼音（rime-ice）词库与雾凇 `en_ext`，中文词库只剩
+KEYI 自带的几十个词（`keyi_core`），打不出常用中文词；KEYI 自建词库会在下次同步公开时补上。
+早已不在 import 链里的旧 `pinyin_simp` 词表已于 2026-11-04 删除。中英混输的英文词来自
+SCOWL 常用词（宽松许可）；打前几个字母时的英文联想按 wordfreq 词频（CC BY-SA 4.0）排序。
 
 ## 状态
 
@@ -117,15 +116,13 @@ IME/Scripts/run-tests.sh
 
 ## 词库来源与许可
 
-雾凇拼音词库来自固定 commit `99662ba01e3affa6a0f009174ca530b887bac3b6`，
-文件级来源、SHA-256、许可和未引入的上游组件见 `SOURCES.md` 与
-`THIRD_PARTY_NOTICES.md`。雾凇词库合并了多个上游数据，不能统一标为
-Apache-2.0；随包带有 `CREDITS.rime-ice.md` 和 `LICENSE.rime-ice-GPL-3.0`，
-并保留各来源条款。KEYI 只引入全拼词库文件，不引入雾凇的 Lua、OpenCC、双拼、
-拆字、英文方案或语法模型。
+随包词库只有 KEYI 自己编写的 `keyi_core` 与英文词表（SCOWL、wordfreq 排序的联想），
+文件级来源、SHA-256 与许可见 `SOURCES.md` 与 `THIRD_PARTY_NOTICES.md`。
+原来随包的雾凇拼音词库、`en_ext` 及其 `CREDITS.rime-ice.md`、`LICENSE.rime-ice-GPL-3.0`
+已于 2026-12-07 删除。
 
 ## 许可与范围
 
 见 `THIRD_PARTY_NOTICES.md`（组件与许可对照）与 `SOURCES.md`（逐项来源、
 固定 commit、派生文件清单、静态传递依赖符号证据）。本输入法携带
-librime（BSD-3-Clause）、Ni 上游代码改编（MIT）和雾凇拼音的多来源词库；明确排除雾凇之外的 AI/更新/模型组件。
+librime（BSD-3-Clause）和 Ni 上游代码改编（MIT）；明确排除 AI/更新/模型组件。
