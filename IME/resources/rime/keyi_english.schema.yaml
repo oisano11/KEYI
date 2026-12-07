@@ -8,7 +8,7 @@
 schema:
   schema_id: keyi_english
   name: KEYI English
-  version: "1.0"
+  version: "1.1"
 
 engine:
   processors:
@@ -25,10 +25,11 @@ engine:
 speller:
   alphabet: zyxwvutsrqponmlkjihgfedcba
   delimiter: " '"
+  # 先把编码统一成小写（生成脚本写的编码本来就是小写，这条防以后漏了），再另派生一个去掉符号的拼写，
+  # 让 C#（编码 c#）、Node.js 打字母就能出来。2026-12-07 按上面的说明重写，能打出的拼写和以前完全一样。
   algebra:
-    - derive/[^a-zA-Z0-9]//
-    - erase/^[^a-zA-Z0-9].*$/
-    - derive/^.+$/\L$0/
+    - xlit/ABCDEFGHIJKLMNOPQRSTUVWXYZ/abcdefghijklmnopqrstuvwxyz/
+    - derive/[^a-z0-9]+//
 
 translator:
   dictionary: keyi_english

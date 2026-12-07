@@ -14,8 +14,5 @@ public enum KeyiIMEKit {
         // 用户词库：先执行上次留下的清空请求（还没打开词库），再听设置窗口的清空请求。
         KeyiUserDictionary.applyPendingResetBeforeLaunch()
         KeyiUserDictionary.startListening()
-        // 雾凇词表：应用包自带的不比用户目录里的旧时副本让位；再听 KEYI 可译装好新词表后的重新部署请求。
-        KeyiDictionaryUpdates.yieldToNewerBundleBeforeLaunch()
-        KeyiDictionaryUpdates.startListening()
     }
 }

@@ -40,7 +40,6 @@ checkSecureInputOtherKeysWhileHeld()
 checkSecureInputRespectsOwnership()
 checkTranslatedWordCount()
 checkAppCandidateLearning()
-checkDictionaryUpdate()
 checkDictationShortcut()
 
 print("")

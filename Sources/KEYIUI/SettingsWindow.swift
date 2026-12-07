@@ -135,9 +135,6 @@ struct SettingsRootView: View {
         .onPreferenceChange(SettingsContentHeightKey.self) { height in
             SettingsWindowController.shared.fitHeight(toContent: height)
         }
-        .sheet(isPresented: $model.showsDictionaryUpdateSheet) {
-            DictionaryUpdateSheet(model: model)
-        }
         .onAppear { model.reloadTranslationStyle() }
     }
 

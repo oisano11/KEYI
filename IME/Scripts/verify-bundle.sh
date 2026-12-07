@@ -132,28 +132,22 @@ done
     || fail "missing Rime dictionary index"
 [[ -f "$APP_RESOURCES/RimeData/keyi_core.dict.yaml" ]] \
     || fail "missing KEYI core dictionary"
-# The active KEYI schema keeps its stable identifier but now imports the
-# vendored 雾凇拼音 corpus. Assert every table so a partial copy cannot silently
-# fall back to the old compact dictionary.
-[[ -f "$APP_RESOURCES/RimeData/rime_ice/rime_ice.dict.yaml" ]] \
-    || fail "missing rime-ice dictionary index"
-# The bundled tables' upstream commit and date: dictionary updates compare against it,
-# and user-directory copies that are not newer yield to the bundle at launch.
-grep -q '"commit"' "$APP_RESOURCES/RimeData/rime_ice/KEYI-VERSION.json" 2>/dev/null \
-    || fail "missing rime-ice version record"
-for rime_ice_table in 8105 base ext tencent others; do
-    [[ -f "$APP_RESOURCES/RimeData/rime_ice/cn_dicts/$rime_ice_table.dict.yaml" ]] \
-        || fail "missing rime-ice table: $rime_ice_table"
-done
+# The vendored 雾凇拼音 (rime-ice) corpus was removed from the public repository on
+# 2026-12-07; neither it nor its import may come back.
+[[ ! -e "$APP_RESOURCES/RimeData/rime_ice" ]] \
+    || fail "rime-ice data shipped again"
+if grep -q 'rime_ice' "$PROJECT_ROOT/resources/rime/keyi_pinyin.dict.yaml"; then
+    fail "rime-ice is still in the active import chain"
+fi
 if grep -qE '^[[:space:]]*-[[:space:]]+.*pinyin_simp' \
     "$PROJECT_ROOT/resources/rime/keyi_pinyin.dict.yaml"; then
     fail "legacy pinyin_simp is still in the active import chain"
 fi
 # Mixed English input: KEYI's English schema and table, the SCOWL words (with
-# their copyright notice, which the licence requires), rime-ice's en_ext and the
-# English hints ranked by wordfreq (with its attribution notice, CC BY-SA 4.0).
+# their copyright notice, which the licence requires) and the English hints
+# ranked by wordfreq (with its attribution notice, CC BY-SA 4.0).
 for english_data in "keyi_english.schema.yaml" "keyi_english.dict.yaml" \
-                    "english/scowl.dict.yaml" "english/en_ext.dict.yaml" \
+                    "english/scowl.dict.yaml" \
                     "english/LICENSE.scowl" "english/hint.dict.yaml" \
                     "english/LICENSE.wordfreq.md"; do
     [[ -f "$APP_RESOURCES/RimeData/$english_data" ]] \
@@ -166,20 +160,14 @@ grep -q "Robyn Speer" "$APP_RESOURCES/RimeData/english/LICENSE.wordfreq.md" \
     || fail "wordfreq attribution notice is incomplete"
 grep -q "english/hint" "$APP_RESOURCES/RimeData/keyi_english.dict.yaml" \
     || fail "English hints are not imported by keyi_english"
-# The legacy pinyin_simp table was removed; it must not come back into the bundle.
-for legacy_data in "pinyin_simp.dict.yaml" "LICENSE.pinyin-simp"; do
+# The legacy pinyin_simp table and the rime-ice data (removed 2026-12-07) must not
+# come back into the bundle.
+for legacy_data in "pinyin_simp.dict.yaml" "LICENSE.pinyin-simp" \
+                   "LICENSE.rime-ice-GPL-3.0" "CREDITS.rime-ice.md" \
+                   "english/en_ext.dict.yaml"; do
     [[ ! -e "$APP_RESOURCES/RimeData/$legacy_data" ]] \
         || fail "legacy data shipped again: $legacy_data"
 done
-[[ -f "$APP_RESOURCES/RimeData/LICENSE.rime-ice-GPL-3.0" ]] \
-    || fail "missing rime-ice licence"
-[[ -f "$APP_RESOURCES/RimeData/CREDITS.rime-ice.md" ]] \
-    || fail "missing rime-ice credits"
-grep -q "GNU GENERAL PUBLIC LICENSE" \
-    "$APP_RESOURCES/RimeData/LICENSE.rime-ice-GPL-3.0" \
-    || fail "rime-ice licence is not the upstream GPL text"
-grep -q "iDvel" "$APP_RESOURCES/RimeData/CREDITS.rime-ice.md" \
-    || fail "rime-ice credits do not identify the upstream dataset"
 [[ -f "$APP_RESOURCES/librime-LICENSE.txt" ]] \
     || fail "missing librime licence"
 [[ -f "$APP_RESOURCES/THIRD_PARTY_NOTICES.md" ]] \
@@ -295,10 +283,7 @@ if ! grep -q "BSD-2-Clause" "$LICENCE_DIR/marisa-trie-dual.txt"; then
     fail "marisa-trie licence does not state the BSD-2-Clause branch"
 fi
 
-# Keep unrelated Ni/AI data and generated test fixtures out of the bundle. The
-# mature rime-ice corpus has its own mixed upstream attribution (including the
-# CC BY and LGPL sources documented in THIRD_PARTY_NOTICES.md); those declared
-# data files are intentionally allowed and ship with their notices.
+# Keep unrelated Ni/AI data and generated test fixtures out of the bundle.
 for forbidden_data in "ni_modern.dict.yaml" "essay-zh-hans.txt" \
                       "ni_supplement.dict.yaml" "emoji.dict.yaml" \
                       "symbols.dict.yaml" "candidate_regression.tsv" \

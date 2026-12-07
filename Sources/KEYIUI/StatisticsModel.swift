@@ -33,9 +33,12 @@ final class StatisticsModel: ObservableObject {
 
     static let backupDirectory = KEYIUserDictionaryIPC.inputMethodSupportURL
         .appendingPathComponent("backups", isDirectory: true)
+    /// 装好的 KEYI 拼音输入法主程序：导出用户词库时运行它。
+    nonisolated static let inputMethodExecutable = FileManager.default.homeDirectoryForCurrentUser
+        .appendingPathComponent("Library/Input Methods/KEYIIME.app/Contents/MacOS/KEYIIME")
 
     var inputMethodInstalled: Bool {
-        FileManager.default.isExecutableFile(atPath: DictionaryUpdateModel.inputMethodExecutable.path)
+        FileManager.default.isExecutableFile(atPath: Self.inputMethodExecutable.path)
     }
 
     func reload() {
@@ -137,7 +140,7 @@ final class StatisticsModel: ObservableObject {
         await withCheckedContinuation { continuation in
             DispatchQueue.global(qos: .userInitiated).async {
                 let process = Process()
-                process.executableURL = DictionaryUpdateModel.inputMethodExecutable
+                process.executableURL = Self.inputMethodExecutable
                 process.arguments = ["--export-user-dict", file.path]
                 let output = Pipe()
                 process.standardOutput = output

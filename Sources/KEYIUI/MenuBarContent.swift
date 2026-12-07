@@ -16,10 +16,9 @@ struct StatusItemLabel: View {
 }
 
 /// 菜单栏菜单：顶部名称和服务状态，风格直接列出（后面写引擎），今天确认的汉字与 API 估算费用
-/// （与统计页同一份计数），然后是设置和退出。终端恢复、模型迁移、词库更新、下载进度等提示照旧插在最上面。
+/// （与统计页同一份计数），然后是设置和退出。终端恢复、模型迁移、下载进度等提示照旧插在最上面。
 struct MenuBarContent: View {
     @ObservedObject var model: AppModel
-    @ObservedObject var dictionary: DictionaryUpdateModel = .shared
     @ObservedObject var stats: StatisticsModel = .shared
 
     var body: some View {
@@ -45,14 +44,6 @@ struct MenuBarContent: View {
             Button(strings.localModelMigrationNotice) {
                 model.dismissLocalModelMigrationNotice()
                 model.openSettings(.providers(.localModel))
-            }
-            Divider()
-        }
-
-        // 词库有新版时提一句，点开就是设置窗口里的词库更新对话框，看过说明再决定装不装。
-        if dictionary.pendingOffer != nil {
-            Button(strings.dictionaryMenuItem) {
-                model.openDictionaryUpdate()
             }
             Divider()
         }

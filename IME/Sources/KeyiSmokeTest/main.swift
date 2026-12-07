@@ -179,16 +179,6 @@ else {
 }
 pass("digit selection committed \(digitCommit)")
 
-// 4. The active corpus is the mature 雾凇 dictionary, not just the compact
-// KEYI overrides. This phrase is absent from keyi_core and verifies that the
-// vendored table is actually compiled into the selected schema.
-session.clear()
-result = type("jiqixuexi", into: session)
-guard result.candidates.first == "机器学习" else {
-    fail("rime-ice corpus was not active for jiqixuexi: \(result.candidates)")
-}
-pass("rime-ice corpus resolves 机器学习")
-
 // 5. Candidate navigation keeps highlight and page in sync.
 session.clear()
 session.setCandidatePageSize(3)
@@ -418,28 +408,6 @@ guard woPage.candidates.contains("我"), woPage.candidates.contains("would") els
 }
 pass("English hints: wou offers would first; wo offers would on the first page")
 
-// 11c. A table copy placed in the user directory wins over the bundled one after
-// an in-process redeploy (how a dictionary update takes effect without a restart).
-let overrideTables = URL(fileURLWithPath: userDataPath).appendingPathComponent("rime_ice/cn_dicts", isDirectory: true)
-try? FileManager.default.createDirectory(at: overrideTables, withIntermediateDirectories: true)
-let bundledOthers = URL(fileURLWithPath: sharedDataPath).appendingPathComponent("rime_ice/cn_dicts/others.dict.yaml")
-guard var others = try? String(contentsOf: bundledOthers, encoding: .utf8) else {
-    fail("Cannot read the bundled others table")
-}
-others += "可译更新测试\tke yi geng xin ce shi\t99999999\n"
-try? others.write(to: overrideTables.appendingPathComponent("others.dict.yaml"), atomically: true, encoding: .utf8)
-guard KeyiRimeSession.redeploy(withSharedDataPath: sharedDataPath, userDataPath: userDataPath) else {
-    fail("Redeploy failed")
-}
-let redeployed = makeSession()
-let overridden = type("keyigengxinceshi", into: redeployed)
-guard overridden.candidates.first == "可译更新测试" else {
-    fail("User-directory table did not take effect: \(overridden.candidates.prefix(3))")
-}
-try? FileManager.default.removeItem(at: URL(fileURLWithPath: userDataPath).appendingPathComponent("rime_ice"))
-_ = KeyiRimeSession.redeploy(withSharedDataPath: sharedDataPath, userDataPath: userDataPath)
-pass("a user-directory table takes effect after an in-process redeploy")
-
 // 12. Forward delete carries Rime's own keysym and must not be confused with
 //     backspace: it never edits the composition.
 let deleteSession = makeSession()
@@ -492,7 +460,7 @@ pass("composition cursor stays inside the preedit in UTF-16 units \(observedCurs
 let hanCursorSession = makeSession()
 hanCursorSession.setCandidatePageSize(9)
 _ = type("nihao", into: hanCursorSession)
-// The mature 雾凇 corpus ranks the two-character alternative "拟好" second,
+// A full pinyin lexicon ranks the two-character alternative "拟好" second,
 // so the first single-character candidate is visible at index 2 ("你").
 // Selecting it advances Rime to the remaining syllable and leaves Han text in
 // the composition, which is the state needed to exercise UTF-8 → UTF-16 caret

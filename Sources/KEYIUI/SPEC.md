@@ -47,8 +47,8 @@ Translation（系统翻译）、Security（Keychain、代码签名）。
 - **反馈**（`TranslationIslandController`、`MenuBarContent`）：翻译中的浮层状态与菜单栏菜单。菜单栏菜单（2026-11-04 按设计稿）：
   顶部「KEYI 可译」和状态行（翻译服务运行中 · 本地模型已加载／加载中／未下载／待命），风格直接列出、后面写引擎，
   目标语言子菜单，今天确认汉字与 API 估算费用（`StatisticsModel` 同一份计数），设置…（⌘,）、「更多」、退出（⌘Q）；
-  终端恢复命令、本地模型迁移提示、词库有更新、下载进度这些提示照旧插在最上面。词库有更新点开即弹设置窗口里的词库更新对话框。
-- **设置与凭据**（`SettingsWindow`、`StatisticsPage`、`DictionaryUpdateSheet`、`KEYIPalette`、`TranslationSettingsStore`、
+  终端恢复命令、本地模型迁移提示、下载进度这些提示照旧插在最上面。
+- **设置与凭据**（`SettingsWindow`、`StatisticsPage`、`KEYIPalette`、`TranslationSettingsStore`、
   `CredentialStore`、`InterfaceLocalization`）：2026-11-04 按 Claude Design 设计稿重做。左侧栏「翻译风格」「统计」「高级」三栏，
   底部一行小字（版本或「只存计数和用量」），右边内容；栏目跟着 `AppModel.settingsSection` 走（`.translation` → 翻译风格，
   `.statistics` → 统计，`.providers`/`.general`/`.hotKey` → 高级）。配色 `KEYIPalette` 取当前主题 token 的动态色（青瓷、墨蓝、
@@ -93,12 +93,10 @@ Translation（系统翻译）、Security（Keychain、代码签名）。
   没显示的下次出现前也重读一次；滑块右边一个小预览：彩色条纹上一个候选胶囊，和光标旁面板同一套映射，拖动时当场变——
   拖滑块时光标面板不在屏幕上，靠它看出面板会变成什么样，只是展示。胶囊里的候选行用共享包 `KEYICandidateRow` 量宽和绘制，
   和输入法面板同一份代码、同样大小（第一版另用 SwiftUI 小字号排，选中块里的「你」右半被裁掉））；**通用**（界面语言、
-  旧桌面快捷键（已是默认时不显示「恢复默认」）、辅助功能权限（已授权用系统绿勾，不用主题色）、拼音词库（「雾凇拼音 10月31日版 · 随包」、
-  立即检查、退回随包版本、有新版时「查看新版…」；上次检查时间在悬停提示里，检查、下载、装好或出错时才多写一行））。中英并排处用 `KEYIMixedText` 按视觉大小配对（含小写的拉丁串放大 1.1 倍、字重相同），
+  旧桌面快捷键（已是默认时不显示「恢复默认」）、辅助功能权限（已授权用系统绿勾，不用主题色）；原来的拼音词库一行（雾凇词库更新）2026-12-07 随雾凇数据一起删掉）。中英并排处用 `KEYIMixedText` 按视觉大小配对（含小写的拉丁串放大 1.1 倍、字重相同），
   中文标点在 `KEYIMixedText` 里用 PingFang SC 排（界面字体会把它们压成半角宽）。中文界面里目标语言写「英语」。
-  雾凇版本不露提交号。侧栏与内容区之间一条 line 色细线（画在侧栏 overlay 上）。
-  风格卡片：名称 14 semibold、示例 12.5pt 衬线斜体用译文色 `KEYIPalette.trans`、说明 11 ink-2，最小高 96。词库更新对话框是设置窗口的 sheet：新旧版本日期、新增／删除词条数、示例词、
-  上游说明，「暂不」「更新」。窗口高度贴合右边内容，最高到屏幕可用高度，宽度可拖（最小 720）。偏好存 `UserDefaults`
+  侧栏与内容区之间一条 line 色细线（画在侧栏 overlay 上）。
+  风格卡片：名称 14 semibold、示例 12.5pt 衬线斜体用译文色 `KEYIPalette.trans`、说明 11 ink-2，最小高 96。窗口高度贴合右边内容，最高到屏幕可用高度，宽度可拖（最小 720）。偏好存 `UserDefaults`
   （主题与玻璃存共享偏好域），密钥存 Keychain，两者分开。
 - **写回**：见 [keyi-writeback](keyi-writeback)。
 - **本地模型**：见 [keyi-local-model](keyi-local-model)。

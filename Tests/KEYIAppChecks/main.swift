@@ -23,33 +23,6 @@ if CommandLine.arguments.dropFirst().elementsEqual(["--installed-terminal-servic
     }
 }
 
-// 联网核对词库更新说明（只读 GitHub 公开接口，不下载词表、不装）：从旧的随包版本问上游。
-// 不在默认检查里跑，避免检查依赖网络。
-if CommandLine.arguments.dropFirst().elementsEqual(["--dictionary-update-live-check"]) {
-    let old = KEYIDictionaryUpdate.Version(
-        commit: "9e66b0729083b37d217312294f6d516c8d7234be",
-        date: ISO8601DateFormatter().date(from: "2026-09-12T00:00:00Z")!
-    )
-    do {
-        guard let offer = try await DictionaryUpdateModel.fetchOffer(since: old) else {
-            print("offer=none")
-            exit(EXIT_FAILURE)
-        }
-        print("to=\(offer.to.shortCommit) date=\(offer.to.date)")
-        print("added=\(offer.change.added) removed=\(offer.change.removed)")
-        print("addedSamples=\(offer.change.addedSamples.joined(separator: " "))")
-        print("removedSamples=\(offer.change.removedSamples.joined(separator: " "))")
-        for note in offer.notes { print("note=\(note)") }
-        let current = try await DictionaryUpdateModel.fetchOffer(since: KEYIDictionaryUpdate.Version(
-            commit: offer.to.commit, date: offer.to.date))
-        print("fromLatest=\(current == nil ? "none" : "offer")")
-        exit(EXIT_SUCCESS)
-    } catch {
-        print("failed=\(error.localizedDescription)")
-        exit(EXIT_FAILURE)
-    }
-}
-
 private var checkCount = 0
 
 @MainActor

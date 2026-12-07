@@ -87,8 +87,8 @@
 - **不打断你**：没有翻译快捷键、没有选区、没有弹窗，打字的节奏和平时一样。
 - **AI 翻译，地道不生硬**：按场合选英文风格，自然、商务、贴近原文或地道口语。
 - **本地翻译，隐私不外泄**：本机风格文字不出你的 Mac；输入法本身不联网、不碰你的密钥，密码框里一律不翻译。
-- **拼音输入本身就好用**：基于 Rime（librime）引擎与雾凇拼音（rime-ice）词库，中英混输顺手。
-- **开源免费**：代码、词库、构建脚本全在本仓库，可以自己审查、构建和修改。
+- **拼音输入基于 Rime（librime）引擎**，中英混输顺手。
+- **开源免费**：代码和构建脚本全在本仓库，可以自己审查、构建和修改。
 
 **适合谁**：和外国同事、客户实时聊天；写英文邮件、发推、回评论；外贸、跨境电商、
 远程工作、留学申请——所有「会想、但懒得逐句翻」的英文写作。
@@ -98,6 +98,10 @@
 > [!NOTE]
 > 实验版：目前只在作者本机日常使用，没有公证安装包，需要从源码构建（macOS 15+，Apple Silicon）。
 > 已在 macOS 15 上的微信、浏览器、终端等常见输入框中使用；其他应用可能有光标定位或回写差异。
+
+> [!IMPORTANT]
+> 2026-12-07 起本仓库删掉了雾凇拼音（rime-ice）词库，这一版输入法的中文词库只剩几十个自带词，
+> 打不出常用中文词；KEYI 自建词库会在下次同步公开时补上。
 
 ```sh
 Scripts/build-app.sh                      # KEYI 可译（翻译服务在它里面）
@@ -109,7 +113,7 @@ IME/Scripts/install-ime.sh release        # 装到 ~/Library/Input Methods，不
 按固定 sha256 校验后打进输入法包。然后在「系统设置 → 键盘 → 文字输入 → 编辑…」添加「简体中文 → KEYI 拼音」。
 
 用法、检查和卸载见 [IME/README.md](IME/README.md)；第三方组件与词库许可见
-[IME/THIRD_PARTY_NOTICES.md](IME/THIRD_PARTY_NOTICES.md)（雾凇拼音词库保留其上游 GPL-3.0 等许可）。
+[IME/THIRD_PARTY_NOTICES.md](IME/THIRD_PARTY_NOTICES.md)。
 
 ## KEYI 可译：桌面快捷键翻译
 
@@ -238,7 +242,7 @@ no hotkey — just translate as you type.
   is unavailable.
 - **Private by design:** the input method itself never touches the network or your keys, and password
   fields are never translated or recorded.
-- **Built on** Rime (librime) and rime-ice for pinyin input.
+- **Built on** Rime (librime) for pinyin input.
 
 **Great for:** chatting with English-speaking colleagues and clients, writing English emails and
 social posts, cross-border sales and remote work — anyone who thinks in Chinese but writes in
@@ -247,6 +251,8 @@ English on macOS.
 **Status:** experimental. Build from source on macOS 15+ (Apple Silicon) with the three commands under
 [Build & install](#从源码构建与安装); see [IME/README.md](IME/README.md) for details.
 Windows, Android and iOS versions of the input method are in development and not yet open-sourced.
+The rime-ice dictionary was removed from this repository on 2026-12-07, so this version of the input
+method has only a few dozen built-in Chinese words; KEYI's own lexicon arrives with the next public sync.
 
 **Also in this repo — KEYI Desktop Translator** for macOS and Windows: select text, or place the cursor
 in an editable field, press a global shortcut (`⌥T` / `Alt+T`), and the translation is written back in
@@ -256,7 +262,6 @@ the same app. 13 target languages; system translation, cloud providers or the bu
 
 KEYI 站在这些开源项目上：
 [Rime / librime](https://github.com/rime/librime) ·
-[雾凇拼音 rime-ice](https://github.com/iDvel/rime-ice) ·
 [Ni 输入法](https://github.com/xiaomaolu/ni-input-method-open-source) ·
 [腾讯混元 Hy-MT2](https://huggingface.co/tencent/Hy-MT2-1.8B-GGUF) ·
 [llama.cpp](https://github.com/ggml-org/llama.cpp) ·

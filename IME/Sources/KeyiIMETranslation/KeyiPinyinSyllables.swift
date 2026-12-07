@@ -1,6 +1,6 @@
 import Foundation
 
-/// 全拼音节表（由雾凇 8105 字表的读音整理，共 414 个），只用来判断一串字母能不能整段拼成拼音：
+/// 全拼音节表（普通话音节，共 414 个），只用来判断一串字母能不能整段拼成拼音：
 /// 中英混输时，能拼成拼音就让中文排在前面、英文单词放到这一页末尾。
 /// Mac 输入法（InputSession）和 iOS 键盘（KeyboardSession）共用，所以放在 iOS 也编译的 KeyiIMETranslation 里。
 public enum KeyiPinyinSyllables {
